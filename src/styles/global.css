@@ -51,8 +51,3 @@ body{position:relative;isolation:isolate}.icon-field{position:absolute;inset:0;z
 @media(max-width:480px){.event{grid-template-columns:minmax(0,1fr) 110px}.event-copy{padding:22px 18px}.event-copy a{margin-top:14px}}
 
 .icon svg{display:block;width:1em;height:1em;flex:none}.icon{vertical-align:middle}
-
-/* Black accent: color is decoration only; on dark surfaces the accent flips to white. */
-.community :focus-visible{outline-color:#fff}
-.community{background:var(--accent);color:#fff}.community .intro{color:#d4d4d4}.community .eyebrow{color:#bfc1c6}
-.community .button{background:#fff;color:var(--accent)}.community .button:hover{background:#e5e5e5}
