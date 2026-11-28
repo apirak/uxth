@@ -2,9 +2,9 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-// Course notes live in knowledge/courses; adding a .md file there adds a course to /courses.
+// Course notes live in src/content/courses; adding a .md file there adds a course to /courses.
 const courses = defineCollection({
-  loader: glob({ pattern: ["*.md", "!README.md"], base: "./knowledge/courses" }),
+  loader: glob({ pattern: ["*.md", "!README.md"], base: "./src/content/courses" }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),

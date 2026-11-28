@@ -5,7 +5,8 @@ import Layout from "../../layouts/Layout.astro";
 import CourseCard from "../../components/CourseCard.astro";
 
 const courses = (await getCollection("courses")).sort((a, b) => a.data.order - b.data.order);
-const byId = Object.fromEntries(courses.map((c) => [c.id, c]));
+if (courses.length === 0) throw new Error("No courses loaded — check the glob base in src/content.config.ts");
+const byId =Object.fromEntries(courses.map((c) => [c.id, c]));
 
 const stages = [
   { id: "beginner", title: "เริ่มต้น", hint: "UX คืออะไร" },
@@ -14,7 +15,7 @@ const stages = [
   { id: "advanced", title: "ต่อยอด", hint: "Accessibility, Motion, AI" },
 ] as const;
 
-// Curated paths: ids must match file names in knowledge/courses
+// Curated paths: ids must match file names in src/content/courses
 const paths = [
   { icon: "rocket_launch", color: "#ca298a", title: "อยากเปลี่ยนสายมาทำ UX", text: "ปูพื้นให้ครบ ตั้งแต่คิดแบบ UX จนทดสอบกับผู้ใช้ได้", steps: [["skooldio-intro-to-ux-design", "Intro to UX"], ["skooldio-design-thinking", "Design Thinking"], ["skooldio-user-interviews", "User Interviews"], ["skooldio-usability-testing", "Usability Testing"]] },
   { icon: "search_insights", color: "#48a4d8", title: "Designer อยากทำ Research", text: "เก็บข้อมูลจากผู้ใช้จริง แล้วเปลี่ยนเป็น insight", steps: [["skooldio-user-interviews", "User Interviews"], ["skooldio-customer-journey-mapping", "Journey Mapping"], ["skooldio-usability-testing", "Usability Testing"]] },
