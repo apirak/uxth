@@ -1,2 +1,10 @@
-<header class="container"><nav class="nav" aria-label="Main navigation"><a class="brand" href="/#home"><img src="/images/ux-thailand-logo.svg" alt=""><span>UX Thailand</span></a><div class="links"><a href="/#home">Home</a><a href="/#community">Community</a><a href="/#start">Start Here</a><a href="/#about">About</a></div></nav>
+---
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = [
+  { href: "/#home", label: "Home", active: path === "/" },
+  { href: "/courses", label: "Courses", active: path.startsWith("/courses") },
+  { href: "/about", label: "About", active: path.startsWith("/about") },
+];
+---
+<header class="container"><nav class="nav" aria-label="Main navigation"><a class="brand" href="/#home"><img src="/images/ux-thailand-logo.svg" alt=""><span>UX Thailand</span></a><div class="links">{links.map((l) => <a href={l.href} aria-current={l.active ? "page" : undefined}>{l.label}</a>)}</div></nav>
 <div class="event" id="event" hidden><span class="icon event-icon" aria-hidden="true">calendar_month</span><div class="event-copy"><div class="event-label">Upcoming event</div><h2 id="event-title"></h2><p id="event-details"></p></div><a id="event-link">ดูรายละเอียด</a></div></header>

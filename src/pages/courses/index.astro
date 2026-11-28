@@ -1,0 +1,122 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import CourseCard from "../../components/CourseCard.astro";
+
+const courses = (await getCollection("courses")).sort((a, b) => a.data.order - b.data.order);
+const byId = Object.fromEntries(courses.map((c) => [c.id, c]));
+
+const stages = [
+  { id: "beginner", title: "เริ่มต้น", hint: "UX คืออะไร" },
+  { id: "research", title: "Research", hint: "เข้าใจผู้ใช้" },
+  { id: "design", title: "Design", hint: "โครงสร้าง เนื้อหา UI" },
+  { id: "advanced", title: "ต่อยอด", hint: "Accessibility, Motion, AI" },
+] as const;
+
+// Curated paths: ids must match file names in knowledge/courses
+const paths = [
+  { icon: "rocket_launch", color: "#ca298a", title: "อยากเปลี่ยนสายมาทำ UX", text: "ปูพื้นให้ครบ ตั้งแต่คิดแบบ UX จนทดสอบกับผู้ใช้ได้", steps: [["skooldio-intro-to-ux-design", "Intro to UX"], ["skooldio-design-thinking", "Design Thinking"], ["skooldio-user-interviews", "User Interviews"], ["skooldio-usability-testing", "Usability Testing"]] },
+  { icon: "search_insights", color: "#48a4d8", title: "Designer อยากทำ Research", text: "เก็บข้อมูลจากผู้ใช้จริง แล้วเปลี่ยนเป็น insight", steps: [["skooldio-user-interviews", "User Interviews"], ["skooldio-customer-journey-mapping", "Journey Mapping"], ["skooldio-usability-testing", "Usability Testing"]] },
+  { icon: "code", color: "#3a9a10", title: "PM / Dev อยากเข้าใจ UX", text: "รู้หลักพอคุยกับทีม Design ได้ และไม่สร้างของที่ใช้ยาก", steps: [["skooldio-intro-to-ux-design", "Intro to UX"], ["skooldio-usability-design-and-psychology-for-digital-products", "Usability & Psychology"], ["skooldio-intro-to-web-accessibility", "Web Accessibility"]] },
+  { icon: "savings", color: "#db7413", title: "เริ่มแบบไม่เสียเงิน", text: "ลองดูก่อนว่าชอบไหม ก่อนลงเงินกับคอร์สเต็ม", steps: [["skooldio-psycho-ux-marketing-live", "Psychology in Marketing and UX"], ["chula-neuron-intro-cx", "Intro to CX"], ["chula-neuron-universal-design", "Universal Design"]] },
+].map((p) => ({ ...p, steps: p.steps.filter(([id]) => byId[id]) }));
+
+const freeCount = courses.filter((c) => c.data.price === 0).length;
+const checked = new Date(Math.max(...courses.map((c) => +c.data.checked)));
+const checkedLabel = checked.toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" });
+---
+<Layout title="คอร์ส UX ภาษาไทย — UX Thailand">
+<main class="container">
+  <div class="hero">
+    <h1>คอร์ส UX ภาษาไทย<br>ที่ชุมชนคัดมาให้</h1>
+    <p>ไม่ต้องเรียนทุกคอร์ส เลือกตามเป้าหมายของคุณ แต่ละคอร์สบอกไว้ว่าควรเรียนตอนไหน และเหมาะกับใคร</p>
+    <div class="meta">
+      <span class="pill"><span class="icon" style="color:#7652dc" aria-hidden="true">school</span>{courses.length} คอร์ส</span>
+      {freeCount > 0 && <span class="pill"><span class="icon" style="color:#32c89b" aria-hidden="true">volunteer_activism</span>มีคอร์สฟรี {freeCount} คอร์ส</span>}
+      <span class="pill"><span class="icon" style="color:#db7413" aria-hidden="true">update</span>อัปเดต {checkedLabel}</span>
+    </div>
+  </div>
+
+  <section>
+    <h2>เริ่มตรงไหนดี?</h2>
+    <p class="sub">เลือกสถานการณ์ที่ใกล้กับคุณที่สุด แล้วเรียนตามลำดับ</p>
+    <div class="paths">
+      {paths.map((p) => (
+        <article class="path">
+          <span class="icon" style={`color:${p.color}`} aria-hidden="true">{p.icon}</span>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+          <ol class="steps">{p.steps.map(([id, label]) => <li><a href={`/courses/${id}`}>{label}</a></li>)}</ol>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>เส้นทางการเรียน UX</h2>
+    <p class="sub">คอร์สทั้งหมด จัดตามลำดับที่ควรเรียน</p>
+    <nav class="road" aria-label="ขั้นของเส้นทางการเรียน">
+      {stages.map((s, i) => <a href={`#${s.id}`}><b>{i + 1}</b><span>{s.title}<small>{s.hint}</small></span></a>)}
+    </nav>
+
+    {stages.map((s, i) => {
+      const list = courses.filter((c) => c.data.stage === s.id);
+      return list.length > 0 && (
+        <div class="stage" id={s.id}>
+          <div class="stage-head"><h3>{i + 1} · {s.title}</h3><span>{list.length} คอร์ส</span></div>
+          <div class="grid">{list.map((course) => <CourseCard course={course} />)}</div>
+        </div>
+      );
+    })}
+  </section>
+
+  <section>
+    <div class="cta">
+      <div><h2>รู้จักคอร์สดี ๆ ที่ยังไม่อยู่ในรายการ?</h2><p class="sub">แนะนำในห้องแนะนำบน Discord แล้วทีมจะตรวจสอบและเพิ่มให้คนอื่นได้เรียนด้วย ถ้ายังไม่ได้เป็นสมาชิก <a href="https://discord.gg/t6h42Akz8t">เข้า Discord ก่อน</a></p></div>
+      <a class="button" href="https://discord.com/channels/950763621561016340/1140928517647912960"><span class="icon" aria-hidden="true">add_circle</span>แนะนำคอร์ส</a>
+    </div>
+    <p class="note">* ราคามีเงื่อนไข ดูรายละเอียดในหน้าคอร์ส · คะแนนรีวิวมาจากหน้าคอร์สของผู้สอนแต่ละราย ราคาอาจเปลี่ยนแปลง ตรวจสอบกับผู้สอนก่อนสมัคร</p>
+  </section>
+</main>
+</Layout>
+
+<style>
+.hero{padding:56px 0 24px;text-align:center}
+.hero h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.05em;line-height:1.45;margin:0 0 16px}
+.hero p{max-width:620px;margin:0 auto;color:var(--muted);line-height:1.8}
+.meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #e4e8ef;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+section{padding:56px 0}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;line-height:1.4;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px;line-height:1.7}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+@media(min-width:760px) and (max-width:1060px){.paths{grid-template-columns:1fr 1fr}}
+.path{border:1px solid #e4e8ef;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.path>.icon{font-size:36px}
+.path h3{margin:0;font-size:18px}
+.path p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0;padding:8px 0 0;list-style:none;counter-reset:step}
+.steps li{counter-increment:step}
+.steps a{display:inline-block;font-size:12px;background:#f3f5f9;border-radius:6px;padding:4px 8px;text-decoration:none}
+.steps a::before{content:counter(step) ". ";color:var(--muted)}
+.steps a:hover{background:var(--pale);color:var(--blue)}
+.road{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 8px;border-radius:14px;overflow:hidden;background:var(--pale)}
+.road a{padding:16px;text-decoration:none;font-weight:700;display:flex;gap:10px;align-items:center;border-right:1px solid #d7e4fb}
+.road a:last-child{border-right:0}
+.road a:hover{background:#e0ecff}
+.road b{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.road small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.stage{margin-top:48px;scroll-margin-top:24px}
+.stage-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.stage-head h3{font-size:24px;margin:0;letter-spacing:-.03em}
+.stage-head span{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.cta{background:var(--pale);border-radius:22px;padding:36px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta h2{font-size:28px}
+.cta .sub{margin:0}
+.cta .sub a{color:var(--blue);font-weight:600;text-underline-offset:3px}
+.button{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border-radius:999px;text-decoration:none;padding:14px 22px;font-weight:700}
+.button:hover{background:#104aba}
+.note{font-size:13px;color:var(--muted);line-height:1.7;margin-top:24px}
+@media(max-width:760px){.road{grid-template-columns:1fr 1fr}.road a{border-bottom:1px solid #d7e4fb}.cta{padding:24px}}
+</style>

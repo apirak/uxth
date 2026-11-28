@@ -1,0 +1,46 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "knowledge-static",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4322",
+        "--directory",
+        "knowledge"
+      ],
+      "port": 4322
+    },
+    {
+      "name": "about-build-preview",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4329",
+        "--directory",
+        "/private/tmp/claude-501/-Users-apirak--claude-spares-spare-qyYWHl/06c96794-df50-4526-8079-2f94b2f61b00/scratchpad/aboutbuild"
+      ],
+      "port": 4329
+    },
+    {
+      "name": "dist-preview",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4330",
+        "--directory",
+        "dist"
+      ],
+      "port": 4330
+    },
+    {
+      "name": "astro-dev-attach",
+      "url": "http://localhost:4321",
+      "port": 4321
+    }
+  ]
+}

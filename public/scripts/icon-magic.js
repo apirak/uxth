@@ -11,6 +11,7 @@
   const outputs = document.querySelector('#settings');
   let seed = 2138333723;
   let animationFrame = null;
+  let stopAnimation = () => {};
   const value = key => Number(document.getElementById(key).value);
   const randomSeed = () => { seed = Math.floor(Math.random() * 4294967296); };
   function render() {
@@ -20,7 +21,7 @@
     ids.forEach(key => { const unit = key === 'rotation' ? '°' : key === 'count' ? '' : key === 'duration' ? ' s' : ['origin-x', 'origin-y', 'ease-in', 'ease-out'].includes(key) ? '%' : ' px'; document.getElementById(`${key}-value`).textContent = key === 'duration' ? `${Math.round(options[key] * 1000)} ms` : `${options[key]}${unit}`; });
     let state = seed >>> 0;
     const random = () => { state = (Math.imul(state, 1664525) + 1013904223) >>> 0; return state / 4294967296; };
-    if (animationFrame !== null) cancelAnimationFrame(animationFrame);
+    stopAnimation();
     field.replaceChildren();
     particleField.replaceChildren();
     const pageWidth = document.documentElement.clientWidth;
@@ -133,7 +134,7 @@
         }
         return Math.max(0, Math.min(1, alpha));
       };
-      const start = performance.now();
+      let start = performance.now();
       for (const item of animated) {
         item.wasBelow = item.cy >= imageMiddle;
         // On first load, icons in both visible zones emerge together.
@@ -150,10 +151,13 @@
           const {el, cx, cy, bounds, angle, particles} = item;
           const y = -margin + (((cy + margin - travelled) % distance + distance) % distance);
           if (y >= imageMiddle) {
+            if (!item.wasBelow) {
+              el.style.opacity = '0';
+              for (const particle of particles) particle.el.style.opacity = '0';
+              item.burstAt = null;
+            }
             item.wasBelow = true;
             item.emergingSince = null;
-            el.style.opacity = '0';
-            for (const particle of particles) particle.el.style.opacity = '0';
             continue;
           }
           if (item.wasBelow) {
@@ -183,10 +187,17 @@
           el.style.transform = `translate(${x - cx}px, ${displayY - cy}px) rotate(${angle}deg)`;
           const textOpacity = opacityAt(x, displayY, bounds);
           el.style.opacity = String(Math.min(alpha, textOpacity));
+          if (item.burstAt === null) continue;
+          let burstActive = false;
           for (let i = 0; i < particles.length; i++) {
             const piece = particles[i], particle = piece.el;
-            const age = item.burstAt === null ? 1 : (now - item.burstAt - piece.delay) / piece.duration;
-            if (age >= 1 || age < 0) { particle.style.opacity = '0'; continue; }
+            const age = (now - item.burstAt - piece.delay) / piece.duration;
+            if (age < 0) { burstActive = true; continue; }
+            if (age >= 1) {
+              if (particle.style.opacity !== '0') particle.style.opacity = '0';
+              continue;
+            }
+            burstActive = true;
             const theta = item.burstDirection + piece.angleOffset;
             const radius = piece.distance * (1 - (1 - age) * (1 - age));
             const px = item.burstX + Math.cos(theta) * radius;
@@ -194,10 +205,43 @@
             particle.style.transform = `translate(${px}px, ${py}px) rotate(${angle + age * piece.spin}deg)`;
             particle.style.opacity = String((1 - age) * opacityAt(px, py, 0));
           }
+          if (!burstActive) item.burstAt = null;
         }
         animationFrame = requestAnimationFrame(tick);
       };
       animationFrame = requestAnimationFrame(tick);
+      let visible = true;
+      let pausedAt = null;
+      const syncAnimation = () => {
+        const shouldRun = visible && !document.hidden;
+        if (!shouldRun && animationFrame !== null) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+          pausedAt = performance.now();
+        } else if (shouldRun && animationFrame === null) {
+          const pausedDuration = pausedAt === null ? 0 : performance.now() - pausedAt;
+          start += pausedDuration;
+          for (const item of animated) {
+            if (item.emergingSince !== null) item.emergingSince += pausedDuration;
+            if (item.burstAt !== null) item.burstAt += pausedDuration;
+          }
+          pausedAt = null;
+          animationFrame = requestAnimationFrame(tick);
+        }
+      };
+      const observer = new IntersectionObserver(entries => {
+        visible = entries[0].isIntersecting;
+        syncAnimation();
+      });
+      observer.observe(field);
+      document.addEventListener('visibilitychange', syncAnimation);
+      syncAnimation();
+      stopAnimation = () => {
+        if (animationFrame !== null) cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+        observer.disconnect();
+        document.removeEventListener('visibilitychange', syncAnimation);
+      };
     }
 
     document.querySelector('#placement-status').textContent = `วางได้ ${placed.length} จาก ${options.count} ไอคอน${placed.length < options.count ? ' — ลดขนาดหรือระยะห่างเพื่อเพิ่มจำนวน' : ''}`;

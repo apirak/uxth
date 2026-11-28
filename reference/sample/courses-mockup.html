@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คอร์ส UX แนะนำ — UX Thailand (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Sarabun:wght@400;600;700&family=Material+Symbols+Rounded" rel="stylesheet">
+<style>
+:root{--ink:#111217;--muted:#535b69;--blue:#175eea;--pale:#edf4ff;--line:#e4e8ef}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font-family:Inter,'Sarabun',sans-serif}
+a{color:inherit}.icon{font-family:'Material Symbols Rounded';font-size:inherit;line-height:1;display:inline-block;font-feature-settings:'liga'}
+.container{width:min(1120px,calc(100% - 32px));margin-inline:auto}
+.nav{min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:19px;font-weight:800;letter-spacing:-.04em}
+.brand img{width:44px;height:44px}.links{display:flex;gap:28px}.links a{font-size:15px;font-weight:600;text-decoration:none}.links .on{color:var(--blue)}
+.eyebrow{color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.hero{padding:56px 0 24px;text-align:center}.hero h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.05em;line-height:1.1;margin:14px 0}
+.hero p{max-width:620px;margin:0 auto;color:var(--muted);line-height:1.8}
+.meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 28px;line-height:1.7}
+section{padding:56px 0}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.path{border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
+.path:hover{border-color:var(--blue)}.path .icon{font-size:36px}.path h3{margin:0;font-size:18px}.path p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}.steps span{font-size:12px;background:#f3f5f9;border-radius:6px;padding:4px 8px}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 40px;border-radius:14px;overflow:hidden;background:var(--pale)}
+.road a{padding:16px;text-decoration:none;font-weight:700;display:flex;gap:10px;align-items:center;border-right:1px solid #d7e4fb}
+.road a:last-child{border:0}.road b{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.road small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.stage{margin-top:48px}.stage-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}.stage-head h3{font-size:24px;margin:0;letter-spacing:-.03em}.stage-head span{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;background:#fff}
+.card:hover{border-color:var(--blue)}.card img{width:100%;aspect-ratio:1200/630;object-fit:cover;display:block;background:#f3f5f9}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.price{font-weight:700;color:var(--ink)}.free{background:#e3f7ef;color:#0b6b4f;border-radius:6px;padding:2px 8px;font-weight:700}
+.card h4{margin:0;font-size:16px;line-height:1.4}
+.when{font-size:13px;line-height:1.6;color:var(--ink);background:#f7f9fc;border-radius:10px;padding:10px 12px;margin-top:auto}
+.when b{color:var(--blue);display:flex;align-items:center;gap:4px;font-size:12px;margin-bottom:2px}
+.foot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.star{color:#e0a400}
+.badge{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;background:#fdf0f7;color:#9c1f69}
+.cta{background:var(--pale);border-radius:22px;padding:36px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta h2{font-size:28px}.button{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border-radius:999px;text-decoration:none;padding:14px 22px;font-weight:700}
+.note{font-size:13px;color:var(--muted);line-height:1.7;margin-top:24px}
+@media(max-width:760px){.links{display:none}.road{grid-template-columns:1fr 1fr}.road a{border-bottom:1px solid #d7e4fb}}
+</style>
+</head>
+<body>
+<header class="container"><nav class="nav"><a class="brand" href="#"><img src="../brand/ux-thailand-logo.svg" alt=""><span>UX Thailand</span></a><div class="links"><a href="#">Home</a><a href="#">Community</a><a class="on" href="#">Start Here</a><a href="#">About</a></div></nav></header>
+
+<main class="container">
+<div class="hero">
+  <div class="eyebrow">Start here · Courses</div>
+  <h1>คอร์ส UX ภาษาไทย<br>ที่ชุมชนคัดมาให้</h1>
+  <p>ไม่ต้องเรียนทุกคอร์ส เลือกตามเป้าหมายของคุณ แต่ละคอร์สบอกไว้ว่าควรเรียนตอนไหน และเหมาะกับใคร</p>
+  <div class="meta"><span class="pill"><span class="icon" style="color:#7652DC">school</span>19 คอร์ส</span><span class="pill"><span class="icon" style="color:#32C89B">volunteer_activism</span>มีคอร์สฟรี</span><span class="pill"><span class="icon" style="color:#DC7413">update</span>อัปเดต 28 พ.ย. 2026</span></div>
+</div>
+
+<section>
+  <h2>เริ่มตรงไหนดี?</h2>
+  <p class="sub">เลือกสถานการณ์ที่ใกล้กับคุณที่สุด แล้วเรียนตามลำดับ</p>
+  <div class="paths">
+    <a class="path" href="#"><span class="icon" style="color:#CA298A">rocket_launch</span><h3>อยากเปลี่ยนสายมาทำ UX</h3><p>ปูพื้นให้ครบ ตั้งแต่คิดแบบ UX จนทดสอบกับผู้ใช้ได้</p><div class="steps"><span>Intro to UX</span><span>Design Thinking</span><span>User Interviews</span><span>Usability Testing</span></div></a>
+    <a class="path" href="#"><span class="icon" style="color:#48A4D8">search_insights</span><h3>Designer อยากทำ Research</h3><p>เก็บข้อมูลจากผู้ใช้จริง แล้วเปลี่ยนเป็น insight</p><div class="steps"><span>User Interviews</span><span>Journey Mapping</span><span>Usability Testing</span></div></a>
+    <a class="path" href="#"><span class="icon" style="color:#51D016">code</span><h3>PM / Dev อยากเข้าใจ UX</h3><p>รู้หลักพอคุยกับทีม Design ได้ และไม่สร้างของที่ใช้ยาก</p><div class="steps"><span>Intro to UX</span><span>Usability &amp; Psychology</span><span>Web Accessibility</span></div></a>
+    <a class="path" href="#"><span class="icon" style="color:#F1AD28">savings</span><h3>เริ่มแบบไม่เสียเงิน</h3><p>ลองดูก่อนว่าชอบไหม ก่อนลงเงินกับคอร์สเต็ม</p><div class="steps"><span>Intro to CX</span><span>Universal Design</span></div></a>
+  </div>
+</section>
+
+<section>
+  <h2>เส้นทางการเรียน UX</h2>
+  <p class="sub">คอร์สทั้งหมด จัดตามลำดับที่ควรเรียน</p>
+  <div class="road">
+    <a href="#s1"><b>1</b><span>เริ่มต้น<small>UX คืออะไร</small></span></a>
+    <a href="#s2"><b>2</b><span>Research<small>เข้าใจผู้ใช้</small></span></a>
+    <a href="#s3"><b>3</b><span>Design<small>โครงสร้าง เนื้อหา UI</small></span></a>
+    <a href="#s4"><b>4</b><span>ต่อยอด<small>Accessibility, Motion, AI</small></span></a>
+  </div>
+
+  <div class="stage" id="s1">
+    <div class="stage-head"><h3>1 · เริ่มต้น</h3><span>6 คอร์ส · แสดง 4</span></div>
+    <div class="grid">
+      <a class="card" href="#"><img src="../courses/assets/skooldio-intro-to-ux-design.jpg" alt=""><div class="body"><div class="row"><span>Skooldio · Beginner</span><span class="price">2,990 ฿</span></div><h4>Intro to User Experience Design</h4><div class="when"><b><span class="icon">schedule</span>ควรเรียนเมื่อไหร่</b>คอร์สแรกในเส้นทาง ก่อนคอร์สเฉพาะทางอื่น</div><div class="foot"><span><span class="star">★</span> 4.7 (617)</span><span class="badge">ผู้จัดทำเป็นผู้สอน</span></div></div></a>
+      <a class="card" href="#"><img src="../courses/assets/skooldio-design-thinking.jpg" alt=""><div class="body"><div class="row"><span>Skooldio · Beginner</span><span class="price">2,990 ฿</span></div><h4>Design Thinking for Innovation</h4><div class="when"><b><span class="icon">schedule</span>ควรเรียนเมื่อไหร่</b>ช่วงแรกสุด เพื่อเห็นภาพกระบวนการคิดก่อนเรียนเครื่องมือ</div><div class="foot"><span><span class="star">★</span> 4.5 (496)</span></div></div></a>
+      <a class="card" href="#"><img src="../courses/assets/skilllane-ux-ui-design-process.png" alt=""><div class="body"><div class="row"><span>SkillLane · Beginner</span><span class="price">2,190 ฿</span></div><h4>UX/UI Design Process แบบเข้าใจง่าย</h4><div class="when"><b><span class="icon">schedule</span>ควรเรียนเมื่อไหร่</b>อยากรู้คำศัพท์และลำดับขั้นตอนทั้งหมดในเวลาสั้น ๆ</div><div class="foot"><span><span class="star">★</span> 4.8 (13)</span></div></div></a>
+      <a class="card" href="#"><img src="../courses/assets/chula-neuron-intro-cx.jpg" alt=""><div class="body"><div class="row"><span>Chula Neuron · Beginner</span><span class="free">ฟรี*</span></div><h4>Introduction to Customer Experience</h4><div class="when"><b><span class="icon">schedule</span>ควรเรียนเมื่อไหร่</b>อยากลองดูภาพรวมก่อน ใช้เวลาไม่ถึงชั่วโมง</div><div class="foot"><span><span class="star">★</span> 4.8</span><span>*ฟรีสำหรับบัญชีจุฬาฯ</span></div></div></a>
+    </div>
+  </div>
+
+  <div class="stage" id="s2">
+    <div class="stage-head"><h3>2 · Research</h3><span>3 คอร์ส</span></div>
+    <div class="grid">
+      <a class="card" href="#"><img src="../courses/assets/skooldio-user-interviews.png" alt=""><div class="body"><div class="row"><span>Skooldio · Beginner–Intermediate</span><span class="price">1,990 ฿</span></div><h4>Getting User Insights through User Interviews</h4><div class="when"><b><span class="icon">schedule</span>ควรเรียนเมื่อไหร่</b>หลังคอร์สพื้นฐาน และก่อนทำ portfolio ชิ้นแรก</div><div class="foot"><span><span class="star">★</span> 4.6 (110)</span></div></div></a>
+      <a class="card" href="#"><img src="../courses/assets/skooldio-customer-journey-mapping.jpg" alt=""><div class="body"><div class="row"><span>Skooldio · Beginner–Intermediate</span><span class="price">1,990 ฿</span></div><h4>Customer Journey Mapping</h4><div class="when"><b><span class="icon">schedule</span>ควรเรียนเมื่อไหร่</b>หลังเรียน User Interviews เพื่อทำ journey จากข้อมูลจริง</div><div class="foot"><span><span class="star">★</span> 4.4 (127)</span></div></div></a>
+      <a class="card" href="#"><img src="../courses/assets/skooldio-usability-testing.jpg" alt=""><div class="body"><div class="row"><span>Skooldio · Beginner</span><span class="price">1,990 ฿</span></div><h4>Usability Testing</h4><div class="when"><b><span class="icon">schedule</span>ควรเรียนเมื่อไหร่</b>เมื่อทำ prototype ได้แล้ว และอยากทดสอบกับผู้ใช้</div><div class="foot"><span><span class="star">★</span> 4.4 (32)</span></div></div></a>
+    </div>
+  </div>
+
+  <div class="stage" id="s3">
+    <div class="stage-head"><h3>3 · Design</h3><span>5 คอร์ส · แสดง 3</span></div>
+    <div class="grid">
+      <a class="card" href="#"><img src="../courses/assets/skooldio-information-architecture.jpg" alt=""><div class="body"><div class="row"><span>Skooldio · Intermediate</span><span class="price">2,990 ฿</span></div><h4>Information Architecture</h4><div class="when"><b><span class="icon">schedule</span>ควรเรียนเมื่อไหร่</b>หลังคอร์สพื้นฐาน เมื่อต้องจัดเมนูและโครงสร้างเนื้อหา</div><div class="foot"><span><span class="star">★</span> 4.6 (96)</span><span class="badge">ผู้จัดทำเป็นผู้สอน</span></div></div></a>
+      <a class="card" href="#"><img src="../courses/assets/skooldio-ux-writing.png" alt=""><div class="body"><div class="row"><span>Skooldio · Beginner</span><span class="price">1,990 ฿</span></div><h4>UX Writing</h4><div class="when"><b><span class="icon">schedule</span>ควรเรียนเมื่อไหร่</b>รู้ภาพรวม UX แล้ว และอยากเขียนข้อความในหน้าจอให้ชัด</div><div class="foot"><span><span class="star">★</span> 4.6 (191)</span></div></div></a>
+      <a class="card" href="#"><img src="../courses/assets/skilllane-60days-ui-design-challenge-in-figma.jpg" alt=""><div class="body"><div class="row"><span>SkillLane · Beginner–Intermediate</span><span class="price">3,490 ฿</span></div><h4>60 Days UI Design Challenge in Figma</h4><div class="when"><b><span class="icon">schedule</span>ควรเรียนเมื่อไหร่</b>ใช้ Figma เบื้องต้นเป็นแล้ว อยากฝึกมือทุกวัน</div><div class="foot"><span>ยังไม่มีรีวิว</span></div></div></a>
+    </div>
+  </div>
+
+  <div class="stage" id="s4">
+    <div class="stage-head"><h3>4 · ต่อยอด</h3><span>5 คอร์ส · แสดง 3</span></div>
+    <div class="grid">
+      <a class="card" href="#"><img src="../courses/assets/skooldio-intro-to-web-accessibility.jpg" alt=""><div class="body"><div class="row"><span>Skooldio · Beginner</span><span class="price">1,990 ฿</span></div><h4>Intro to Web Accessibility</h4><div class="when"><b><span class="icon">schedule</span>ควรเรียนเมื่อไหร่</b>หลังเรียน UI พื้นฐาน อยากออกแบบให้ทุกคนใช้ได้</div><div class="foot"><span><span class="star">★</span> 4.9 (15)</span><span class="badge">ผู้จัดทำเป็นผู้สอน</span></div></div></a>
+      <a class="card" href="#"><img src="../courses/assets/chula-neuron-universal-design.png" alt=""><div class="body"><div class="row"><span>Chula Neuron</span><span class="free">ฟรี*</span></div><h4>Universal Design: การออกแบบเพื่อทุกคน</h4><div class="when"><b><span class="icon">schedule</span>ควรเรียนเมื่อไหร่</b>สนใจ Inclusive Design ในภาพกว้าง นอกเหนือจากหน้าจอ</div><div class="foot"><span><span class="star">★</span> 4.9</span><span>*บัญชีจุฬาฯ</span></div></div></a>
+      <a class="card" href="#"><img src="../courses/assets/skooldio-enhancing-ux-design-process-with-ai-and-chatgpt.png" alt=""><div class="body"><div class="row"><span>Skooldio · Beginner</span><span class="price">990 ฿</span></div><h4>Enhancing UX Design Process with AI</h4><div class="when"><b><span class="icon">schedule</span>ควรเรียนเมื่อไหร่</b>รู้กระบวนการ UX ครบแล้ว อยากใช้ AI ช่วยให้เร็วขึ้น</div><div class="foot"><span><span class="star">★</span> 4.4 (35)</span></div></div></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="cta">
+    <div><h2>รู้จักคอร์สดี ๆ ที่ยังไม่อยู่ในรายการ?</h2><p class="sub" style="margin:0">แนะนำให้เรา ทีมจะตรวจสอบแล้วเพิ่มให้คนอื่นได้เรียนด้วย</p></div>
+    <a class="button" href="#"><span class="icon">add_circle</span>แนะนำคอร์ส</a>
+  </div>
+  <p class="note">คะแนนรีวิวมาจากหน้าคอร์สของผู้สอนแต่ละราย ราคาอาจเปลี่ยนแปลง ตรวจสอบกับผู้สอนก่อนสมัคร · เปิดเผยส่วนได้เสีย: ผู้จัดทำรายการนี้เป็นผู้สอนคอร์สที่มีป้าย “ผู้จัดทำเป็นผู้สอน”</p>
+</section>
+</main>
+</body>
+</html>

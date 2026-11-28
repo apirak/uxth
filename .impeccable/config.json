@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-28T11:19:45.279Z",
+        "reason": "agent: Inter is the existing site font in src/styles/global.css; mockup matches it"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "knowledge/sample/courses-mockup.html"
+        ],
+        "createdAt": "2026-11-28T11:19:45.334Z",
+        "reason": "agent: .eyebrow is an existing pattern in src/styles/global.css used on the home page; mockup mirrors it"
+      }
+    ]
+  }
+}

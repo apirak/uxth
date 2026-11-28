@@ -1,0 +1,67 @@
+---
+import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  const courses = await getCollection("courses");
+  return courses.map((course) => ({ params: { id: course.id }, props: { course } }));
+}
+
+const { course } = Astro.props;
+const c = course.data;
+const { Content } = await render(course);
+const stageLabel = { beginner: "เริ่มต้น", research: "Research", design: "Design", advanced: "ต่อยอด" }[c.stage];
+const price = c.price === 0 ? "ฟรี" : `${c.price.toLocaleString("en-US")} ฿`;
+---
+<Layout title={`${c.title} — คอร์ส UX | UX Thailand`}>
+<main class="container">
+  <a class="back" href={`/courses#${c.stage}`}><span class="icon" aria-hidden="true">arrow_back</span>คอร์สทั้งหมด</a>
+  <div class="top">
+    <Image class="cover" src={c.cover} alt="" width={900} />
+    <div class="summary">
+      <div class="stage">ขั้น {stageLabel} · {c.provider}</div>
+      <h1>{c.title}</h1>
+      <dl>
+        <div><dt>ราคา</dt><dd>{price}{c.priceNote && <small>{c.priceNote}</small>}</dd></div>
+        <div><dt>ระดับ</dt><dd>{c.level}</dd></div>
+        <div><dt>คะแนน</dt><dd>{c.rating ? `★ ${c.rating}${c.reviews ? ` (${c.reviews.toLocaleString("en-US")} รีวิว)` : ""}` : "ยังไม่มีรีวิว"}</dd></div>
+      </dl>
+      <div class="when"><b><span class="icon" aria-hidden="true">schedule</span>ควรเรียนเมื่อไหร่</b>{c.when}</div>
+      <a class="button" href={c.url} rel="noopener">ไปที่หน้าคอร์ส<span class="icon" aria-hidden="true">open_in_new</span></a>
+    </div>
+  </div>
+  <article class="prose"><Content /></article>
+  <p class="note">ข้อมูลตรวจสอบเมื่อ {c.checked.toLocaleDateString("th-TH", { day: "numeric", month: "long", year: "numeric" })} ราคาและรายละเอียดอาจเปลี่ยนแปลง ตรวจสอบกับผู้สอนก่อนสมัคร</p>
+</main>
+</Layout>
+
+<style>
+.back{display:inline-flex;align-items:center;gap:6px;margin-top:24px;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none}
+.back:hover{text-decoration:underline;text-underline-offset:4px}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start;margin:24px 0 48px}
+.top :global(.cover){width:100%;height:auto;border-radius:18px;border:1px solid #e4e8ef;display:block}
+.stage{color:var(--blue);font-size:14px;font-weight:700}
+h1{font-size:clamp(28px,3.5vw,40px);letter-spacing:-.04em;line-height:1.45;margin:8px 0 20px}
+dl{margin:0 0 18px;display:grid;gap:10px}
+dl div{display:grid;grid-template-columns:72px 1fr;gap:12px;font-size:15px}
+dt{color:var(--muted)}
+dd{margin:0;font-weight:600}
+dd small{display:block;font-weight:400;color:var(--muted);font-size:13px;line-height:1.6}
+.when{font-size:14px;line-height:1.7;background:#f7f9fc;border-radius:12px;padding:12px 14px}
+.when b{color:var(--blue);display:flex;align-items:center;gap:4px;font-size:13px}
+.button{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border-radius:999px;text-decoration:none;padding:14px 22px;font-weight:700;margin-top:20px}
+.button:hover{background:#104aba}
+.prose{max-width:760px;line-height:1.8}
+.prose :global(h2){font-size:24px;letter-spacing:-.03em;margin:40px 0 12px}
+.prose :global(h3){font-size:18px;margin:28px 0 8px}
+.prose :global(a){color:var(--blue);text-underline-offset:3px}
+.prose :global(table){width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 16px;display:block;overflow-x:auto}
+.prose :global(th),.prose :global(td){border-bottom:1px solid #e4e8ef;padding:8px 10px;text-align:left;vertical-align:top}
+.prose :global(td:first-child){color:var(--muted);white-space:nowrap}
+.prose :global(blockquote){margin:0 0 16px;background:#fdf0f7;border-radius:12px;padding:12px 16px;color:#5c1340}
+.prose :global(blockquote p){margin:0}
+.prose :global(li){margin:4px 0}
+.note{font-size:13px;color:var(--muted);margin:48px 0 0;max-width:760px}
+@media(max-width:760px){.top{grid-template-columns:1fr;gap:24px}}
+</style>

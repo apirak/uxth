@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+const { course } = Astro.props as { course: CollectionEntry<"courses"> };
+const c = course.data;
+---
+<a class="card" href={`/courses/${course.id}`}>
+  <Image src={c.cover} alt="" width={600} loading="lazy" />
+  <div class="body">
+    <div class="row"><span>{c.provider} · {c.level}</span>{c.price === 0 ? <span class="free">ฟรี*</span> : <span class="price">{c.price.toLocaleString("en-US")} ฿{c.priceNote ? "*" : ""}</span>}</div>
+    <h4>{c.title}</h4>
+    <div class="when"><b><span class="icon" aria-hidden="true">schedule</span>ควรเรียนเมื่อไหร่</b>{c.when}</div>
+    <div class="foot">
+      <span>{c.rating ? <><span class="star" aria-hidden="true">★</span> {c.rating}{c.reviews ? ` (${c.reviews.toLocaleString("en-US")})` : ""}</> : "ยังไม่มีรีวิว"}</span>
+    </div>
+  </div>
+</a>
+
+<style>
+.card{border:1px solid #e4e8ef;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;background:#fff;transition:border-color .15s}
+.card:hover{border-color:var(--blue)}
+.card img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;display:block;background:#f3f5f9}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.price{font-weight:700;color:var(--ink);white-space:nowrap}
+.free{background:#e3f7ef;color:#0b6b4f;border-radius:6px;padding:2px 8px;font-weight:700;white-space:nowrap}
+h4{margin:0;font-size:16px;line-height:1.5}
+.when{font-size:13px;line-height:1.6;background:#f7f9fc;border-radius:10px;padding:10px 12px;margin-top:auto}
+.when b{color:var(--blue);display:flex;align-items:center;gap:4px;font-size:12px;margin-bottom:2px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.star{color:#b07d00}
+</style>
