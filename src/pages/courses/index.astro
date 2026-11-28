@@ -1,4 +1,5 @@
 ---
+import Icon from "../../components/Icon.astro";
 import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import CourseCard from "../../components/CourseCard.astro";
@@ -31,9 +32,9 @@ const checkedLabel = checked.toLocaleDateString("th-TH", { day: "numeric", month
     <h1>คอร์ส UX ภาษาไทย<br>ที่ชุมชนคัดมาให้</h1>
     <p>ไม่ต้องเรียนทุกคอร์ส เลือกตามเป้าหมายของคุณ แต่ละคอร์สบอกไว้ว่าควรเรียนตอนไหน และเหมาะกับใคร</p>
     <div class="meta">
-      <span class="pill"><span class="icon" style="color:#7652dc" aria-hidden="true">school</span>{courses.length} คอร์ส</span>
-      {freeCount > 0 && <span class="pill"><span class="icon" style="color:#32c89b" aria-hidden="true">volunteer_activism</span>มีคอร์สฟรี {freeCount} คอร์ส</span>}
-      <span class="pill"><span class="icon" style="color:#db7413" aria-hidden="true">update</span>อัปเดต {checkedLabel}</span>
+      <span class="pill"><Icon name="school" style="color:#7652dc" />{courses.length} คอร์ส</span>
+      {freeCount > 0 && <span class="pill"><Icon name="volunteer_activism" style="color:#32c89b" />มีคอร์สฟรี {freeCount} คอร์ส</span>}
+      <span class="pill"><Icon name="update" style="color:#db7413" />อัปเดต {checkedLabel}</span>
     </div>
   </div>
 
@@ -43,7 +44,7 @@ const checkedLabel = checked.toLocaleDateString("th-TH", { day: "numeric", month
     <div class="paths">
       {paths.map((p) => (
         <article class="path">
-          <span class="icon" style={`color:${p.color}`} aria-hidden="true">{p.icon}</span>
+          <Icon name={p.icon} style={`color:${p.color}`} />
           <h3>{p.title}</h3>
           <p>{p.text}</p>
           <ol class="steps">{p.steps.map(([id, label]) => <li><a href={`/courses/${id}`}>{label}</a></li>)}</ol>
@@ -73,7 +74,7 @@ const checkedLabel = checked.toLocaleDateString("th-TH", { day: "numeric", month
   <section>
     <div class="cta">
       <div><h2>รู้จักคอร์สดี ๆ ที่ยังไม่อยู่ในรายการ?</h2><p class="sub">แนะนำในห้องแนะนำบน Discord แล้วทีมจะตรวจสอบและเพิ่มให้คนอื่นได้เรียนด้วย ถ้ายังไม่ได้เป็นสมาชิก <a href="https://discord.gg/t6h42Akz8t">เข้า Discord ก่อน</a></p></div>
-      <a class="button" href="https://discord.com/channels/950763621561016340/1140928517647912960"><span class="icon" aria-hidden="true">add_circle</span>แนะนำคอร์ส</a>
+      <a class="button" href="https://discord.com/channels/950763621561016340/1140928517647912960"><Icon name="add_circle" />แนะนำคอร์ส</a>
     </div>
     <p class="note">* ราคามีเงื่อนไข ดูรายละเอียดในหน้าคอร์ส · คะแนนรีวิวมาจากหน้าคอร์สของผู้สอนแต่ละราย ราคาอาจเปลี่ยนแปลง ตรวจสอบกับผู้สอนก่อนสมัคร</p>
   </section>

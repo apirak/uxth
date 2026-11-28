@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 
@@ -10,7 +11,7 @@ const c = course.data;
   <div class="body">
     <div class="row"><span>{c.provider} · {c.level}</span>{c.price === 0 ? <span class="free">ฟรี*</span> : <span class="price">{c.price.toLocaleString("en-US")} ฿{c.priceNote ? "*" : ""}</span>}</div>
     <h4>{c.title}</h4>
-    <div class="when"><b><span class="icon" aria-hidden="true">schedule</span>ควรเรียนเมื่อไหร่</b>{c.when}</div>
+    <div class="when"><b><Icon name="schedule" />ควรเรียนเมื่อไหร่</b>{c.when}</div>
     <div class="foot">
       <span>{c.rating ? <><span class="star" aria-hidden="true">★</span> {c.rating}{c.reviews ? ` (${c.reviews.toLocaleString("en-US")})` : ""}</> : "ยังไม่มีรีวิว"}</span>
     </div>

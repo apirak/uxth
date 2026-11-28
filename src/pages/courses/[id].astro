@@ -1,4 +1,5 @@
 ---
+import Icon from "../../components/Icon.astro";
 import { getCollection, render } from "astro:content";
 import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
@@ -16,7 +17,7 @@ const price = c.price === 0 ? "ฟรี" : `${c.price.toLocaleString("en-US")} 
 ---
 <Layout title={`${c.title} — คอร์ส UX | UX Thailand`}>
 <main class="container">
-  <a class="back" href={`/courses#${c.stage}`}><span class="icon" aria-hidden="true">arrow_back</span>คอร์สทั้งหมด</a>
+  <a class="back" href={`/courses#${c.stage}`}><Icon name="arrow_back" />คอร์สทั้งหมด</a>
   <div class="top">
     <Image class="cover" src={c.cover} alt="" width={900} />
     <div class="summary">
@@ -27,8 +28,8 @@ const price = c.price === 0 ? "ฟรี" : `${c.price.toLocaleString("en-US")} 
         <div><dt>ระดับ</dt><dd>{c.level}</dd></div>
         <div><dt>คะแนน</dt><dd>{c.rating ? `★ ${c.rating}${c.reviews ? ` (${c.reviews.toLocaleString("en-US")} รีวิว)` : ""}` : "ยังไม่มีรีวิว"}</dd></div>
       </dl>
-      <div class="when"><b><span class="icon" aria-hidden="true">schedule</span>ควรเรียนเมื่อไหร่</b>{c.when}</div>
-      <a class="button" href={c.url} rel="noopener">ไปที่หน้าคอร์ส<span class="icon" aria-hidden="true">open_in_new</span></a>
+      <div class="when"><b><Icon name="schedule" />ควรเรียนเมื่อไหร่</b>{c.when}</div>
+      <a class="button" href={c.url} rel="noopener">ไปที่หน้าคอร์ส<Icon name="open_in_new" /></a>
     </div>
   </div>
   <article class="prose"><Content /></article>

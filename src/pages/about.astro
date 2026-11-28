@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 import Layout from "../layouts/Layout.astro";
 
 // Content sources: knowledge/event_conf2019, knowledge/event_conf2024, knowledge/event_recap2026
@@ -43,7 +44,7 @@ const partners = [
     <div class="eyebrow">About UX Thailand</div>
     <h1>Empower locally,<br>recognised globally.</h1>
     <p class="intro">UX Thailand เป็นชุมชนไม่แสวงกำไรของคนที่สนใจ UX เราอยากให้คนไทยออกแบบสิ่งที่ดีให้กับผู้คน และให้โลกเห็นว่าไทยก็ทำงานออกแบบได้ดี จึงช่วยกันพัฒนาทักษะและสร้างแรงบันดาลใจให้กันและกัน</p>
-    <p class="member-count"><span class="icon" aria-hidden="true">groups</span><strong>55,200+</strong> สมาชิกในกลุ่ม Facebook UX Thailand</p>
+    <p class="member-count"><Icon name="groups" /><strong>55,200+</strong> สมาชิกในกลุ่ม Facebook UX Thailand</p>
     <figure class="about-photo wide">
       <img src="/images/about/conf-2024.jpg" width="1567" height="683" alt="ผู้ฟังเต็มห้องประชุมในงาน UXTH Conference 2024 มองไปยังเวทีที่มีผู้บรรยายกำลังพูด">
       <figcaption>UXTH Conference 2024</figcaption>
@@ -70,7 +71,7 @@ const partners = [
     <ol class="timeline">
       {timeline.map((t) => (
         <li>
-          <span class="icon" style={`color:${t.color}`} aria-hidden="true">{t.icon}</span>
+          <Icon name={t.icon} style={`color:${t.color}`} />
           <div class="timeline-year">{t.year}</div>
           <h3>{t.title}</h3>
           <p>{t.text}</p>
@@ -87,7 +88,7 @@ const partners = [
       <div class="explore-grid">
         {beliefs.map((b) => (
           <article class="explore-item">
-            <span class="icon" style={`color:${b.color}`} aria-hidden="true">{b.icon}</span>
+            <Icon name={b.icon} style={`color:${b.color}`} />
             <h3>{b.title}</h3>
             <p>{b.text}</p>
           </article>
@@ -104,9 +105,9 @@ const partners = [
         <h2 class="section-title">อาสาคือห้องเรียน<br>ที่อยู่นอกห้องเรียน</h2>
         <p class="intro">ทีมอาสาคุยเตรียมงานกันใน Discord และนัดอัปเดตงานกันทุกสัปดาห์ คนใหม่เริ่มจากเข้ามาดูก่อน แล้วค่อยเลือกทีมที่อยากช่วย โดยมีรุ่นพี่ในชุมชนพร้อมสอนตลอด</p>
         <ul class="volunteer-list">
-          <li><span class="icon" style="color:#7652dc" aria-hidden="true">science</span>ได้ลองทำสิ่งที่งานประจำอาจไม่เปิดโอกาสให้ทำ</li>
-          <li><span class="icon" style="color:#32c89b" aria-hidden="true">balance</span>ฝึกบริหารเวลาและพลังงานระหว่างงานประจำกับงานชุมชน</li>
-          <li><span class="icon" style="color:#ca298a" aria-hidden="true">record_voice_over</span>ฝึกสื่อสารไอเดียให้คนอื่นเข้าใจ และปล่อยไอเดียที่ไม่เวิร์กให้เป็น</li>
+          <li><Icon name="science" style="color:#7652dc" />ได้ลองทำสิ่งที่งานประจำอาจไม่เปิดโอกาสให้ทำ</li>
+          <li><Icon name="balance" style="color:#32c89b" />ฝึกบริหารเวลาและพลังงานระหว่างงานประจำกับงานชุมชน</li>
+          <li><Icon name="record_voice_over" style="color:#ca298a" />ฝึกสื่อสารไอเดียให้คนอื่นเข้าใจ และปล่อยไอเดียที่ไม่เวิร์กให้เป็น</li>
         </ul>
         <a class="text-link" href="https://medium.com/@jamemieccs/%E0%B8%9A%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B6%E0%B8%81%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B9%8C%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99-volunteer-%E0%B9%83%E0%B8%99-ux-thailand-community-778607ee5a22">อ่านเรื่องเล่าจากอาสา</a>
       </div>
@@ -124,7 +125,7 @@ const partners = [
     <ul class="thanks-grid">
       {thanks.map((t) => (
         <li>
-          <span class="icon" style={`color:${t.color}`} aria-hidden="true">{t.icon}</span>
+          <Icon name={t.icon} style={`color:${t.color}`} />
           <h3>{t.title}</h3>
           <p>{t.text}</p>
         </li>
