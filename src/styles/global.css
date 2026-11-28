@@ -20,14 +20,14 @@ body{position:relative;isolation:isolate}.icon-field{position:absolute;inset:0;z
 @media(max-width:400px){.brand span{display:none}}
 
 /* Upcoming event */
-.event{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,32%);gap:0;overflow:hidden;background:#171717;color:#fff;border-radius:22px;padding:0;align-items:stretch}
+.event{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,32%);gap:0;overflow:hidden;background:var(--pale);color:var(--ink);border-radius:22px;padding:0;align-items:stretch}
 .event-copy{padding:clamp(28px,4vw,52px);align-self:center}
-.event .event-label{color:#bfc1c6;font-size:.8rem;letter-spacing:.12em}
+.event .event-label{color:var(--muted);font-size:.8rem;letter-spacing:.12em}
 .event h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;letter-spacing:-.045em;margin:16px 0}
-.event p{color:#e0e0e0;font-size:1rem;line-height:1.7;max-width:520px}
-.event-meta{color:#bfc1c6;font-size:.9rem;margin-top:18px}
-.event-copy a{display:inline-flex;gap:12px;align-items:center;color:#171717;background:#fff;text-decoration:none;border-radius:999px;padding:12px 20px;margin-top:24px;font-size:.95rem}
-.event-copy a:hover{background:#e5e5e5}
+.event p{color:var(--muted);font-size:1rem;line-height:1.7;max-width:520px}
+.event-meta{color:var(--muted);font-size:.9rem;margin-top:18px}
+.event-copy a{display:inline-flex;gap:12px;align-items:center;color:#fff;background:var(--accent);text-decoration:none;border-radius:999px;padding:12px 20px;margin-top:24px;font-size:.95rem}
+.event-copy a:hover{background:var(--accent-hover)}
 .event-poster{display:block;min-height:100%;overflow:hidden;background:white}
 .event-poster img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 @media(max-width:700px){.event{grid-template-columns:1fr 40%;gap:0;padding:0}.event-copy{min-width:0;padding:25px}.event h2{font-size:clamp(1.6rem,5vw,2.2rem)}.event p{font-size:.9rem}.event-copy a{margin-left:0;white-space:normal}.event-poster{margin:0!important}}
@@ -53,6 +53,6 @@ body{position:relative;isolation:isolate}.icon-field{position:absolute;inset:0;z
 .icon svg{display:block;width:1em;height:1em;flex:none}.icon{vertical-align:middle}
 
 /* Black accent: color is decoration only; on dark surfaces the accent flips to white. */
-.event :focus-visible,.community :focus-visible{outline-color:#fff}
+.community :focus-visible{outline-color:#fff}
 .community{background:var(--accent);color:#fff}.community .intro{color:#d4d4d4}.community .eyebrow{color:#bfc1c6}
 .community .button{background:#fff;color:var(--accent)}.community .button:hover{background:#e5e5e5}
