@@ -143,6 +143,10 @@
         item.burstAt = null;
         item.burstDone = false;
         item.initialEmergence = !item.wasBelow;
+        // Per-icon variation so the opening burst feels loose, not lockstep.
+        item.delay = item.initialEmergence ? random() * 450 : 0;
+        item.pace = 0.75 + random() * 0.5;
+        item.twist = (random() * 2 - 1) * 30;
         item.el.style.opacity = '0';
       }
       const tick = now => {
@@ -166,11 +170,13 @@
             item.insideArtwork = insideArtwork(originX, originY);
             item.burstDone = false;
             item.initialEmergence = false;
+            item.delay = 0;
           }
-          let x = cx, displayY = y, alpha = 1, progress = null;
+          let x = cx, displayY = y, alpha = 1, progress = null, spin = 0;
           if (item.emergingSince !== null) {
-            progress = Math.min(1, (now - item.emergingSince) / emergenceDuration);
+            progress = Math.max(0, Math.min(1, (now - item.emergingSince - item.delay) / (emergenceDuration * item.pace)));
             const amount = ease(progress);
+            spin = item.twist * (1 - amount);
             x = originX + (cx - originX) * amount;
             displayY = originY + (y - originY) * amount;
             alpha = progress;
@@ -184,7 +190,7 @@
             item.insideArtwork = inside;
             if (progress >= 1) item.emergingSince = null;
           }
-          el.style.transform = `translate(${x - cx}px, ${displayY - cy}px) rotate(${angle}deg)`;
+          el.style.transform = `translate(${x - cx}px, ${displayY - cy}px) rotate(${angle + spin}deg)`;
           const textOpacity = opacityAt(x, displayY, bounds);
           el.style.opacity = String(Math.min(alpha, textOpacity));
           if (item.burstAt === null) continue;
@@ -254,7 +260,14 @@
     catch { outputs.focus(); outputs.select(); document.querySelector('#copy-status').textContent = 'เลือกค่าแล้ว กดคัดลอกได้เลย'; }
   });
   let resizeTimer;
-  window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 150); });
+  let lastWidth = document.documentElement.clientWidth;
+  // Mobile address bar show/hide fires resize with only a height change; skip those.
+  window.addEventListener('resize', () => {
+    const width = document.documentElement.clientWidth;
+    if (width === lastWidth) return;
+    lastWidth = width;
+    clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 150);
+  });
   window.addEventListener('load', render);
   document.fonts?.ready.then(render);
   render();
