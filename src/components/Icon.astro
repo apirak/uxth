@@ -1,0 +1,14 @@
+---
+const { name, style } = Astro.props;
+const icons = {
+  school: "graduation-cap", forum: "messages-square", diversity_3: "users-round", eco: "sprout",
+  menu_book: "book-open", event: "calendar-days", calendar_month: "calendar-days", groups: "users",
+  campaign: "megaphone", public: "globe", mic: "mic", all_inclusive: "infinity", celebration: "party-popper",
+  volunteer_activism: "hand-heart", lightbulb: "lightbulb", record_voice_over: "presentation", handshake: "handshake",
+  translate: "languages", home_work: "building-complex", science: "flask-conical", balance: "scale",
+  rocket_launch: "rocket", search_insights: "search", code: "code", savings: "piggy-bank", update: "clock",
+  schedule: "clock", add_circle: "circle-plus", arrow_back: "arrow-left", open_in_new: "external-link",
+  location_on: "map-pin", arrow_forward: "arrow-right", settings: "settings",
+};
+---
+<span class="icon" style={style} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href={`/images/lucide-icons.svg#${icons[name]}`} /></svg></span>
