@@ -30,7 +30,7 @@ const schedule = [
         <a class="button" href="https://luma.com/ktcbkzns">กดบัตรเข้าร่วมงาน</a>
         <p class="event-note"><a href="#schedule">ดูกำหนดการ</a></p>
       </div>
-      <img class="event-art" src="/images/prepare-for-changes-2026.png" alt="ภาพงาน Prepare for Changes คนคนหนึ่งนั่งพัก ขณะที่เงาช่วยแบกรับวงกลมสีน้ำเงินขนาดใหญ่" />
+      <img class="event-art" src="/images/prepare-for-changes-2026.avif" alt="โปสเตอร์งาน UXTH Prepare for Changes วันจันทร์ที่ 14 ธันวาคม 2026 เวลา 17:00–21:00 น. ที่ Arise by INFINITAS" />
     </section>
     <section class="event-intro"><div class="container event-intro-inner"><p class="eyebrow">A moment together</p><h2>เราไม่จำเป็นต้องรับมือกับ<br>ความเปลี่ยนแปลงเพียงลำพัง</h2><p>ชวนคนทำ UX ทั้งรุ่นพี่และรุ่นน้องมาพบกัน ในพื้นที่สบาย ๆ ที่เราจะได้มองย้อนกลับไปในปีที่ผ่านมา คุยถึงบทบาทที่เปลี่ยนไป สิ่งที่ยังสำคัญ และเตรียมพร้อมสำหรับสิ่งที่อาจเกิดขึ้นด้วยกัน</p></div></section>
     <section class="container event-section" id="speakers"><p class="eyebrow">The people</p><h2>คนที่จะมาชวนคุย</h2><p class="section-desc">มาฟังมุมมองและประสบการณ์จากเพื่อนร่วมวงการ</p><div class="speaker-grid">{speakers.map((speaker) => <article class="speaker-card"><img class="speaker-photo" src={`/images/events/prepare-for-changes/${speaker.photo}`} alt={`ภาพ ${speaker.nickname}`} loading="lazy" /><p class="speaker-role">{speaker.role}</p><h3>{speaker.nickname}</h3><p class="speaker-name">{speaker.name}</p><p>{speaker.bio}</p><a href={speaker.url}>LinkedIn</a></article>)}</div></section>
