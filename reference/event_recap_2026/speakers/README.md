@@ -38,7 +38,7 @@ CEO และ Co-Founder ของ KO-EXPERIENCE บริษัทที่ป�
 
 **Panelist** · What the Diff
 
-เพิ่งย้ายมาทำงานที่ Fastwork ในบทบาท individual contributor ตามข้อมูลจากทีมจัดงาน ก่อนหน้านี้เป็น Head of Human-Centered Design ที่เมืองไทยประกันชีวิต และทำงานด้าน design tokens และ Design System เคยทำงานเป็น Product Designer และ Software Engineer ที่ NocNoc รวมถึงทำงานที่ AIA และ ThoughtWorks และสอน HCI ที่มหาวิทยาลัยกรุงเทพ
+เพิ่งย้ายมาทำงานที่ fastwork.com ในบทบาท individual contributor ตามข้อมูลจากทีมจัดงาน ก่อนหน้านี้เป็น Head of Human-Centered Design ที่เมืองไทยประกันชีวิต และทำงานด้าน design tokens และ Design System เคยทำงานเป็น Product Designer และ Software Engineer ที่ NocNoc รวมถึงทำงานที่ AIA และ ThoughtWorks และสอน HCI ที่มหาวิทยาลัยกรุงเทพ
 
 [LinkedIn](https://www.linkedin.com/in/maracht/)
 
