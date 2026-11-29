@@ -20,7 +20,7 @@ body{position:relative;isolation:isolate}.icon-field{position:absolute;inset:0;z
 @media(max-width:400px){.brand span{display:none}}
 
 /* Upcoming event */
-.event{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,32%);gap:0;overflow:hidden;background:var(--pale);color:var(--ink);border-radius:22px;padding:0;align-items:stretch}
+.event{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,32%);gap:0;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(17,18,23,.08),0 2px 6px rgba(17,18,23,.05);color:var(--ink);border-radius:22px;padding:0;align-items:stretch}
 .event-copy{padding:clamp(28px,4vw,52px);align-self:center}
 .event .event-label{color:var(--muted);font-size:.8rem;letter-spacing:.12em}
 .event h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;letter-spacing:-.045em;margin:16px 0}
