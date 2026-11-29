@@ -42,17 +42,32 @@
   // Egg 5: Konami code toggles wireframe mode. e.code so it works on a Thai keyboard layout too.
   const konami = "ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight KeyB KeyA";
   let keys = [];
+  // Debug: open any page with ?eggdebug to see every keydown on screen (for screenshots).
+  const debug = new URLSearchParams(location.search).has("eggdebug") && document.body.appendChild(Object.assign(document.createElement("pre"), { className: "egg-debug", textContent: "egg debug ready, press keys…" }));
+  const lines = [];
+  const log = (e, note) => {
+    if (!debug) return;
+    const target = e.target.tagName + (e.target.type ? `[${e.target.type}]` : "");
+    lines.unshift(`${note} code=${e.code} key=${e.key} target=${target}${e.repeat ? " repeat" : ""}`);
+    lines.length = Math.min(lines.length, 12);
+    debug.textContent = `buffer: ${keys.join(" ")}\nwireframe: ${document.documentElement.classList.contains("wireframe")}\n\n${lines.join("\n")}`;
+  };
   addEventListener("keydown", (e) => {
-    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return log(e, "skipped");
     keys = [...keys, e.code].slice(-10);
+    let note = "counted";
     const typed = keys.join(" ");
-    if (typed.endsWith(konami)) {
+    // Accept "A B" too: people often misremember the order.
+    if (typed.endsWith(konami) || typed.endsWith(konami.replace("KeyB KeyA", "KeyA KeyB"))) {
       keys = [];
+      note = "KONAMI!";
       const on = document.documentElement.classList.toggle("wireframe");
       toast(on ? "Wireframe mode 📐 กด Konami อีกครั้งเพื่อกลับ" : "กลับสู่ high-fidelity แล้ว ✨");
     } else if (typed.endsWith("KeyU KeyX") && !e.target.closest?.("input, textarea, select, [contenteditable]")) {
       keys = [];
+      note = "UX!";
       rain();
     }
+    log(e, note);
   });
 })();
