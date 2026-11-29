@@ -149,7 +149,12 @@
         item.twist = (random() * 2 - 1) * 30;
         item.el.style.opacity = '0';
       }
+      let lastDraw = 0, lively = true;
       const tick = now => {
+        animationFrame = requestAnimationFrame(tick);
+        // shortcut: idle drift is only 22px/s, so ~30fps looks the same; full rate only while icons emerge or burst.
+        if (!lively && now - lastDraw < 32) return;
+        lastDraw = now; lively = false;
         const travelled = speed * (now - start) / 1000;
         for (const item of animated) {
           const {el, cx, cy, bounds, angle, particles} = item;
@@ -188,7 +193,7 @@
               item.burstDone = true;
             }
             item.insideArtwork = inside;
-            if (progress >= 1) item.emergingSince = null;
+            if (progress >= 1) item.emergingSince = null; else lively = true;
           }
           el.style.transform = `translate(${x - cx}px, ${displayY - cy}px) rotate(${angle + spin}deg)`;
           const textOpacity = opacityAt(x, displayY, bounds);
@@ -211,9 +216,8 @@
             particle.style.transform = `translate(${px}px, ${py}px) rotate(${angle + age * piece.spin}deg)`;
             particle.style.opacity = String((1 - age) * opacityAt(px, py, 0));
           }
-          if (!burstActive) item.burstAt = null;
+          if (!burstActive) item.burstAt = null; else lively = true;
         }
-        animationFrame = requestAnimationFrame(tick);
       };
       animationFrame = requestAnimationFrame(tick);
       let visible = true;
