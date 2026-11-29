@@ -57,7 +57,7 @@
     keys = [...keys, e.code].slice(-10);
     let note = "counted";
     const typed = keys.join(" ");
-    // Accept "A B" too: people often misremember the order.
+    // Also accept "A B": on the Thai Kedmanee layout that's typing "ฟิ" (ฟ=KeyA, ิ=KeyB).
     if (typed.endsWith(konami) || typed.endsWith(konami.replace("KeyB KeyA", "KeyA KeyB"))) {
       keys = [];
       note = "KONAMI!";
