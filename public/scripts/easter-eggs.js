@@ -7,7 +7,10 @@
   document.querySelectorAll('.button[href*="facebook.com/groups"]').forEach((btn) => {
     btn.classList.add("peek");
     btn.dataset.peek = pick(critters);
-    btn.addEventListener("animationend", () => (btn.dataset.peek = pick(critters)));
+    // New critter on every hover; never the same one twice in a row.
+    const swap = () => { const others = critters.filter((c) => c !== btn.dataset.peek); btn.dataset.peek = pick(others); };
+    btn.addEventListener("pointerenter", swap);
+    btn.addEventListener("focus", swap);
   });
 
   // Value icons wiggle on hover via CSS; touch screens have no hover, so a tap replays it.
@@ -40,14 +43,14 @@
   const konami = "ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight KeyB KeyA";
   let keys = [];
   addEventListener("keydown", (e) => {
-    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     keys = [...keys, e.code].slice(-10);
     const typed = keys.join(" ");
     if (typed.endsWith(konami)) {
       keys = [];
       const on = document.documentElement.classList.toggle("wireframe");
       toast(on ? "Wireframe mode 📐 กด Konami อีกครั้งเพื่อกลับ" : "กลับสู่ high-fidelity แล้ว ✨");
-    } else if (typed.endsWith("KeyU KeyX")) {
+    } else if (typed.endsWith("KeyU KeyX") && !e.target.closest?.("input, textarea, select, [contenteditable]")) {
       keys = [];
       rain();
     }
